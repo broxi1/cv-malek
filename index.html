@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="CV numérique de Malek Hidri, élève au PEI reconnu pour son sérieux, son esprit d’équipe et son intérêt pour la technologie.">
+  <meta name="theme-color" content="#0D0D0D">
+  <title>Malek Hidri | CV numérique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D0D0D; --surface: #171717; --text: #F5F5F5;
+      --muted: #A3A3A3; --primary: #D4AF37; --primary-dark: #B8922E;
+      --border: rgba(212,175,55,.22); --shadow: 0 20px 50px rgba(0,0,0,.35);
+      --radius: 24px; --max-width: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      min-width: 320px; font-family: Inter, sans-serif; color: var(--text); line-height: 1.65;
+      background: radial-gradient(circle at 10% 10%, rgba(212,175,55,.08), transparent 32%),
+                  radial-gradient(circle at 90% 25%, rgba(184,146,46,.06), transparent 30%), var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    a, button { -webkit-tap-highlight-color: transparent; cursor: pointer; }
+    :focus-visible { outline: 3px solid rgba(212,175,55,.48); outline-offset: 4px; border-radius: 8px; }
+    .container { width: min(calc(100% - 40px), var(--max-width)); margin-inline: auto; }
+    .nav { position: sticky; top: 0; z-index: 100; background: rgba(13,13,13,.9); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-size: 1.12rem; font-weight: 800; letter-spacing: -.03em; transition: filter .25s ease, color .25s ease; }
+    .logo:hover { filter: brightness(1.22); }
+    .logo span, .gradient-text { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; color: var(--muted); font-size: .94rem; font-weight: 600; }
+    .nav-links a { position: relative; padding-block: 12px; transition: color .25s ease; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 1px; background: var(--primary); transform: scaleX(0); transform-origin: center; transition: transform .25s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--primary); }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
+    .hero { min-height: calc(100svh - 72px); display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 64px; padding-block: 72px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; margin-bottom: 22px; border: 1px solid var(--border); border-radius: 999px; background: rgba(23,23,23,.76); color: var(--primary); font-size: .84rem; font-weight: 700; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 0 5px rgba(212,175,55,.1); }
+    h1 { max-width: 780px; font-family: "Playfair Display", serif; font-size: clamp(3.3rem,7vw,6.7rem); line-height: .98; letter-spacing: -.055em; }
+    .hero-text { max-width: 680px; margin-top: 28px; color: var(--muted); font-size: clamp(1rem,2vw,1.16rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 21px; border: 1px solid var(--border); border-radius: 14px; font-weight: 700; transition: transform .25s ease, background .25s ease, border-color .25s ease, filter .25s ease, box-shadow .25s ease; }
+    .btn-primary { background: var(--primary); color: #0D0D0D; border-color: var(--primary); box-shadow: 0 12px 25px rgba(212,175,55,.14); }
+    .btn-primary:hover { transform: translateY(-3px); background: #E1C25C; box-shadow: 0 15px 30px rgba(212,175,55,.18); }
+    .btn-secondary { background: #111; color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { transform: translateY(-3px); background: #202020; border-color: rgba(212,175,55,.45); }
+    .profile-card { position: relative; min-height: 470px; display: flex; align-items: flex-end; overflow: hidden; padding: 28px; border: 1px solid var(--border); border-radius: 34px; background: linear-gradient(180deg,transparent 38%,rgba(8,8,8,.9) 100%), url("malek.jpg") center 38% / cover no-repeat; box-shadow: var(--shadow); color: #fff; transform-style: preserve-3d; will-change: transform; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .profile-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); pointer-events: none; }
+    .profile-card::after { content: ""; position: absolute; inset: auto 0 0; height: 38%; background: linear-gradient(transparent,rgba(0,0,0,.45)); pointer-events: none; }
+    .initials { display: none; }
+    .profile-content { position: relative; z-index: 1; transform: translateZ(18px); }
+    .profile-content p { margin-bottom: 8px; opacity: .72; font-size: .88rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 700; }
+    .profile-content h2 { font-size: 1.8rem; line-height: 1.2; }
+    section { padding-block: 95px; }
+    .section-heading { max-width: 720px; margin-bottom: 38px; }
+    .section-label { color: var(--primary); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .section-heading h2 { margin-top: 8px; font-size: clamp(2rem,4vw,3.3rem); line-height: 1.12; letter-spacing: -.045em; }
+    .section-heading p { margin-top: 14px; color: var(--muted); }
+    .about-grid, .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
+    .card { padding: 30px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: 0 12px 35px rgba(0,0,0,.22); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease; }
+    .card:not([data-tilt]):hover { transform: translateY(-5px); border-color: rgba(212,175,55,.46); box-shadow: 0 16px 38px rgba(0,0,0,.3), 0 0 18px rgba(212,175,55,.055); }
+    .card h3 { margin-bottom: 10px; font-size: 1.2rem; }
+    .card p { color: var(--muted); }
+    .facts { display: grid; gap: 13px; list-style: none; }
+    .facts li { display: flex; justify-content: space-between; gap: 18px; padding-bottom: 13px; border-bottom: 1px solid var(--border); }
+    .facts li:last-child { border: 0; padding: 0; }
+    .facts span { color: var(--muted); text-align: right; }
+    .skills-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .skill-card { position: relative; min-height: 225px; overflow: hidden; }
+    .skill-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 19px; }
+    .skill-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(212,175,55,.1); color: var(--primary); font-size: 1.25rem; font-weight: 800; transition: transform .25s ease, background .25s ease; }
+    .skill-card:hover .skill-icon { transform: scale(1.05); background: rgba(212,175,55,.15); }
+    .skill-level { color: var(--primary); font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .skill-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .skill-examples span { padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: rgba(212,175,55,.055); color: #D9C072; font-size: .78rem; font-weight: 700; transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .skill-examples span:hover { transform: scale(1.04); border-color: rgba(212,175,55,.42); background: rgba(212,175,55,.1); }
+    .timeline { display: grid; gap: 20px; }
+    .timeline-item { display: grid; grid-template-columns: 145px 1fr; gap: 26px; }
+    .timeline-date { padding-top: 28px; color: var(--primary); font-weight: 800; }
+    .timeline-content ul { margin-top: 15px; padding-left: 20px; color: var(--muted); }
+    .timeline-content li + li { margin-top: 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .tag { padding: 8px 12px; border: 1px solid transparent; border-radius: 999px; background: rgba(212,175,55,.09); color: #D9C072; font-size: .85rem; font-weight: 700; transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .tag:hover { transform: scale(1.04); border-color: rgba(212,175,55,.32); background: rgba(212,175,55,.13); }
+    .contact-card { background: linear-gradient(145deg,#171717,#211D12); color: #fff; border: 1px solid var(--border); transform-style: preserve-3d; will-change: transform; }
+    .contact-card p { color: rgba(255,255,255,.78); }
+    .contact-links { display: grid; gap: 12px; margin-top: 24px; }
+    .contact-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 15px 17px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.035); overflow-wrap: anywhere; transition: background .25s ease, border-color .25s ease, transform .25s ease; }
+    a.contact-link:hover { background: rgba(212,175,55,.08); border-color: rgba(212,175,55,.42); transform: translateY(-2px); }
+    footer { padding: 32px 0 max(42px,env(safe-area-inset-bottom)); color: var(--muted); text-align: center; font-size: .9rem; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    [data-tilt].reveal { transition: opacity .65s ease, transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    @media (max-width: 850px) {
+      .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; gap: 42px; padding-block: 64px; }
+      .profile-card { min-height: 350px; }
+      .profile-card, .contact-card { transform: none !important; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(calc(100% - 28px),var(--max-width)); }
+      .nav-inner { min-height: 64px; }
+      .nav-links { max-width: 76%; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links li:nth-child(1), .nav-links li:nth-child(2) { display: none; }
+      .nav-links a { display: block; white-space: nowrap; padding: 11px 9px; font-size: .82rem; }
+      section { padding-block: 68px; }
+      h1 { font-size: clamp(3rem,17vw,4.6rem); }
+      .skills-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 5px; }
+      .timeline-date { padding-top: 0; }
+      .card { padding: 23px; }
+      .facts li { align-items: flex-start; }
+      .contact-link { align-items: flex-start; flex-direction: column; gap: 2px; }
+    }
+    @media (max-width: 420px) {
+      .hero-actions { display: grid; }
+      .btn { width: 100%; }
+      .profile-card { min-height: 310px; padding: 23px; }
+      .profile-content h2 { font-size: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      .profile-card, .contact-card, .card, .tag, .skill-examples span, .btn { transform: none !important; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .logo:hover { filter: none; }
+      .nav-links a:hover { color: var(--muted); }
+      .nav-links a::after { display: none; }
+      .btn-primary:hover { transform: none; background: var(--primary); box-shadow: 0 12px 25px rgba(212,175,55,.14); }
+      .btn-secondary:hover { transform: none; background: #111; border-color: var(--border); }
+      .card:not([data-tilt]):hover { transform: none; border-color: var(--border); box-shadow: 0 12px 35px rgba(0,0,0,.22); }
+      .tag:hover { transform: none; border-color: transparent; background: rgba(212,175,55,.09); }
+      .skill-examples span:hover { transform: none; border-color: var(--border); background: rgba(212,175,55,.055); }
+      .skill-card:hover .skill-icon { transform: none; background: rgba(212,175,55,.1); }
+      a.contact-link:hover { transform: none; background: rgba(255,255,255,.035); border-color: var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Navigation principale">
+    <div class="container nav-inner">
+      <a class="logo" href="#accueil" aria-label="Retour à l’accueil">Malek<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#experience">Parcours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <header class="container hero" id="accueil">
+      <div class="reveal">
+        <div class="eyebrow">Ouvert aux nouvelles possibilités</div>
+        <h1>Bonjour, je suis <span class="gradient-text">Malek.</span></h1>
+        <p class="hero-text">Élève de 4e secondaire au Programme d’éducation internationale (PEI), je suis sérieux, sportif et passionné par l’informatique. J’apprends rapidement et je souhaite contribuer avec énergie à de nouveaux projets.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:malekwaelhidri@gmail.com">Me contacter</a>
+          <a class="btn btn-secondary" href="#experience">Voir mon parcours</a>
+        </div>
+      </div>
+      <aside class="profile-card reveal" data-tilt aria-label="Présentation de Malek Hidri">
+        <div class="initials" aria-hidden="true">MH</div>
+        <div class="profile-content"><p>CV numérique</p><h2>Motivation, engagement et esprit d’équipe.</h2></div>
+      </aside>
+    </header>
+    <section id="apropos">
+      <div class="container">
+        <div class="section-heading reveal"><span class="section-label">01 — À propos</span><h2>Une personne sérieuse qui aime progresser.</h2><p>Mon objectif est de mettre mes qualités au service d’une équipe tout en acquérant de nouvelles connaissances et expériences.</p></div>
+        <div class="about-grid">
+          <article class="card reveal"><h3>Mon profil</h3><p>Je suis responsable, ponctuel et capable de m’adapter. J’apprécie les projets d’équipe, les activités sportives et les défis qui demandent de la persévérance. Mon parcours au PEI m’aide à développer mon organisation, ma communication et mon autonomie.</p></article>
+          <aside class="card reveal"><ul class="facts"><li><strong>Niveau</strong><span>4e secondaire</span></li><li><strong>Programme</strong><span>PEI</span></li><li><strong>Région</strong><span>Longueuil, Québec</span></li><li><strong>Intérêts</strong><span>Sports et technologie</span></li></ul></aside>
+        </div>
+      </div>
+    </section>
+    <section id="competences">
+      <div class="container">
+        <div class="section-heading reveal"><span class="section-label">02 — Compétences</span><h2>Des qualités concrètes, utiles à l’école comme au travail.</h2><p>Mes projets scolaires, mes activités et mon engagement m’ont permis de développer des compétences transférables.</p></div>
+        <div class="skills-grid">
+          <article class="card skill-card reveal"><div class="skill-top"><span class="skill-icon" aria-hidden="true">01</span><span class="skill-level">Compétence humaine</span></div><h3>Collaboration</h3><p>J’écoute les autres, je partage mes idées et je contribue activement à l’atteinte d’un objectif commun.</p><div class="skill-examples"><span>Écoute</span><span>Entraide</span><span>Esprit d’équipe</span></div></article>
+          <article class="card skill-card reveal"><div class="skill-top"><span class="skill-icon" aria-hidden="true">02</span><span class="skill-level">Méthode de travail</span></div><h3>Organisation et autonomie</h3><p>Je planifie mes tâches, respecte les consignes et les échéances, puis vérifie la qualité de mon travail.</p><div class="skill-examples"><span>Priorités</span><span>Ponctualité</span><span>Fiabilité</span></div></article>
+          <article class="card skill-card reveal"><div class="skill-top"><span class="skill-icon" aria-hidden="true">03</span><span class="skill-level">Expression</span></div><h3>Communication</h3><p>Je présente mes idées clairement à l’oral comme à l’écrit et j’adapte mon message à la situation.</p><div class="skill-examples"><span>Présentations</span><span>Rédaction</span><span>Argumentation</span></div></article>
+          <article class="card skill-card reveal"><div class="skill-top"><span class="skill-icon" aria-hidden="true">04</span><span class="skill-level">Numérique</span></div><h3>Technologie et création</h3><p>Je suis à l’aise avec la recherche en ligne, les outils numériques et la création de contenus multimédias.</p><div class="skill-examples"><span>Recherche</span><span>Vidéo</span><span>Contenu numérique</span></div></article>
+          <article class="card skill-card reveal"><div class="skill-top"><span class="skill-icon" aria-hidden="true">05</span><span class="skill-level">Résolution</span></div><h3>Adaptation</h3><p>J’apprends rapidement, je garde mon calme et je cherche des solutions lorsqu’une difficulté se présente.</p><div class="skill-examples"><span>Apprentissage</span><span>Initiative</span><span>Solutions</span></div></article>
+          <article class="card skill-card reveal"><div class="skill-top"><span class="skill-icon" aria-hidden="true">06</span><span class="skill-level">Attitude</span></div><h3>Persévérance</h3><p>Je reste concentré et motivé devant les défis afin de mener à bien ce que j’entreprends.</p><div class="skill-examples"><span>Effort</span><span>Constance</span><span>Motivation</span></div></article>
+        </div>
+      </div>
+    </section>
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading reveal"><span class="section-label">03 — Parcours</span><h2>Mes expériences scolaires et mon engagement.</h2><p>Voici les expériences confirmées par les informations déjà fournies, sans ajouter de poste ni d’employeur fictif.</p></div>
+        <div class="timeline">
+          <article class="timeline-item reveal"><div class="timeline-date">2025–2026</div><div class="card timeline-content"><h3>Programme d’éducation internationale</h3><p>Réalisation de projets interdisciplinaires qui demandent de travailler avec méthode, de collaborer et de présenter des résultats structurés.</p><ul><li>Recherche et analyse de sources</li><li>Planification et remise de travaux selon des échéances</li><li>Présentations et projets réalisés en équipe</li></ul><div class="tags"><span class="tag">Organisation</span><span class="tag">Recherche</span><span class="tag">Collaboration</span></div></div></article>
+          <article class="timeline-item reveal"><div class="timeline-date">2025–2026</div><div class="card timeline-content"><h3>Bénévolat et engagement scolaire</h3><p>Participation à des activités de bénévolat dans le cadre du PEI, avec une attention particulière portée à l’entraide et au respect des responsabilités confiées.</p><div class="tags"><span class="tag">Engagement</span><span class="tag">Responsabilité</span><span class="tag">Entraide</span></div></div></article>
+          <article class="timeline-item reveal"><div class="timeline-date">Projets</div><div class="card timeline-content"><h3>Projets scolaires et numériques</h3><ul><li>Présentations orales et travaux de recherche</li><li>Projets collaboratifs avec répartition des tâches</li><li>Création et montage de vidéos</li><li>Débats et rédaction de textes argumentatifs</li></ul><div class="tags"><span class="tag">Communication</span><span class="tag">Créativité</span><span class="tag">Numérique</span></div></div></article>
+        </div>
+      </div>
+    </section>
+    <section id="langues">
+      <div class="container">
+        <div class="section-heading reveal"><span class="section-label">04 — Langues et intérêts</span><h2>Un profil curieux et actif.</h2></div>
+        <div class="about-grid">
+          <article class="card reveal"><h3>Langues</h3><div class="tags"><span class="tag">Français</span><span class="tag">Anglais</span><span class="tag">Arabe</span><span class="tag">Espagnol débutant</span></div></article>
+          <article class="card reveal"><h3>Centres d’intérêt</h3><div class="tags"><span class="tag">Soccer</span><span class="tag">Sports</span><span class="tag">Informatique</span><span class="tag">Musique</span><span class="tag">Création numérique</span></div></article>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="section-heading reveal"><span class="section-label">05 — Contact</span><h2>Discutons d’une possibilité.</h2><p>Pour une activité, un projet, du bénévolat ou une première expérience professionnelle, vous pouvez communiquer avec moi par courriel.</p></div>
+          <aside class="card contact-card reveal" data-tilt><h3>Coordonnées</h3><p>Je répondrai à votre message dès que possible.</p><div class="contact-links"><a class="contact-link" href="mailto:malekwaelhidri@gmail.com" aria-label="Envoyer un courriel à Malek Hidri"><span>Courriel</span><strong>malekwaelhidri@gmail.com ↗</strong></a><div class="contact-link"><span>Région</span><strong>Longueuil, Québec</strong></div></div></aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© <span id="year"></span> Malek Hidri — CV numérique</div></footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+      }), { threshold: 0.1 });
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
+    }
+
+    const canTilt = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (canTilt.matches && !reducedMotion.matches) {
+      document.querySelectorAll("[data-tilt]").forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const rotateY = ((event.clientX - rect.left) / rect.width - 0.5) * 5;
+          const rotateX = (0.5 - (event.clientY - rect.top) / rect.height) * 5;
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+          card.style.borderColor = "rgba(212, 175, 55, 0.46)";
+          card.style.boxShadow = "0 20px 44px rgba(0, 0, 0, 0.34), 0 0 18px rgba(212, 175, 55, 0.055)";
+        });
+
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+          card.style.borderColor = "";
+          card.style.boxShadow = "";
+        });
+      });
+    }
+  </script>
+</body>
+</html>
